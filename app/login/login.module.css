@@ -20,7 +20,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #173f2e;
+  color: var(--green);
   font: 600 24px/1 var(--font-playfair), Georgia, serif;
 }
 
@@ -55,7 +55,7 @@
   justify-content: center;
   border: 0;
   border-radius: 999px;
-  background: #173f2e;
+  background: var(--green);
   color: #fff;
   cursor: pointer;
   font: 600 14px/1 var(--font-inter), Arial, sans-serif;
@@ -64,7 +64,7 @@
 
 .googleButton:hover,
 .primaryLink:hover {
-  background: #24563e;
+  background: var(--green-hover);
   transform: translateY(-1px);
 }
 
@@ -86,7 +86,7 @@
 .backLink {
   display: inline-block;
   margin-top: 22px;
-  color: #173f2e;
+  color: var(--green);
   font-size: 13px;
   font-weight: 600;
 }
@@ -102,13 +102,13 @@
   border: 1px solid #d9cebe;
   border-radius: 12px;
   background: transparent;
-  color: #173f2e;
+  color: var(--green);
   font: 600 14px var(--sans, Arial, sans-serif);
   cursor: pointer;
 }
 
 .signOutButton:hover {
-  border-color: #173f2e;
+  border-color: var(--green);
 }
 
 /* Google button per Google branding: white, outlined, with the "G" mark */
@@ -149,7 +149,7 @@
 
 .tabs .tabActive {
   background: #fff;
-  color: #173f2e;
+  color: var(--green);
   box-shadow: 0 2px 8px #17221914;
 }
 
@@ -178,8 +178,8 @@
 }
 
 .form input:focus {
-  outline: 2px solid #173f2e33;
-  border-color: #173f2e;
+  outline: 2px solid color-mix(in srgb,var(--green) 20%,transparent);
+  border-color: var(--green);
 }
 
 .hint {
@@ -202,7 +202,7 @@
   min-height: 48px;
   border: 0;
   border-radius: 999px;
-  background: #173f2e;
+  background: var(--green);
   color: #fff;
   font: 600 14px var(--font-inter), Arial, sans-serif;
   cursor: pointer;
@@ -210,7 +210,7 @@
 }
 
 .submitButton:hover {
-  background: #24563e;
+  background: var(--green-hover);
 }
 
 .submitButton:disabled {

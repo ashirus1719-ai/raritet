@@ -62,7 +62,7 @@
 }
 
 .article a {
-  color: #173f2e;
+  color: var(--green);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

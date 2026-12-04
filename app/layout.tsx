@@ -49,10 +49,13 @@ if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.ad
 else window.addEventListener("orientationchange",fit);
 })();`;
 
+// Applies the remembered holiday palette before first paint; SnowEffect keeps it in sync with the admin setting.
+const HOLIDAY_MODE_SCRIPT = `try{if(localStorage.getItem("raritet-holiday")==="1")document.documentElement.classList.add("holiday-mode")}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${inter.variable} h-full antialiased`}>
-      <head><script dangerouslySetInnerHTML={{ __html: TABLET_VIEWPORT_SCRIPT }} /></head>
+    <html lang="ru" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${inter.variable} h-full antialiased`}>
+      <head><script dangerouslySetInnerHTML={{ __html: TABLET_VIEWPORT_SCRIPT }} /><script dangerouslySetInnerHTML={{ __html: HOLIDAY_MODE_SCRIPT }} /></head>
       <body className="min-h-full">{children}<SnowEffect /><MobileBottomNav /></body>
     </html>
   );

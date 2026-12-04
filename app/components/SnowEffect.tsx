@@ -1,9 +1,16 @@
 "use client";
 
-import { useHolidaySeason } from "./useHolidaySeason";
+import { useEffect } from "react";
+import { HOLIDAY_STORAGE_KEY, useHolidaySeason } from "./useHolidaySeason";
 
 export default function SnowEffect() {
   const enabled = useHolidaySeason();
+  // Switches the whole site to the festive palette (see html.holiday-mode in globals.css)
+  // and remembers it, so the next page load starts in the right colours.
+  useEffect(() => {
+    document.documentElement.classList.toggle("holiday-mode", enabled);
+    try { localStorage.setItem(HOLIDAY_STORAGE_KEY, enabled ? "1" : "0"); } catch {}
+  }, [enabled]);
   if (!enabled) return null;
   return <div className="snow-effect" aria-hidden="true">{Array.from({ length: 125 }, (_, i) => {
     const layer = i % 3;
