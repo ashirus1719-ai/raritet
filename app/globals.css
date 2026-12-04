@@ -153,8 +153,8 @@ html,body{overflow-x:clip}
 .snow-flake-1{z-index:2;opacity:.65;filter:blur(.2px)}
 .snow-flake-2{z-index:1;opacity:.38;filter:blur(.65px)}
 @keyframes snowfall{0%{transform:translate3d(-8px,-2vh,0) rotate(0deg)}25%{transform:translate3d(14px,24vh,0) rotate(24deg)}50%{transform:translate3d(-5px,51vh,0) rotate(46deg)}75%{transform:translate3d(18px,77vh,0) rotate(70deg)}100%{transform:translate3d(2px,105vh,0) rotate(92deg)}}
-.holiday-garland{position:absolute;z-index:1;top:0;left:0;width:100%;height:clamp(74px,11vw,155px);pointer-events:none;filter:drop-shadow(0 5px 10px #16261c30)}
+.holiday-garland{position:absolute;z-index:1;top:70px;left:0;width:100%;height:clamp(90px,10vw,130px);pointer-events:none;filter:drop-shadow(0 5px 10px #16261c30)}
 .holiday-garland img{display:block;width:100%;height:100%;object-fit:fill}
 .holiday-season .hero .button-primary{box-shadow:0 8px 22px #a8493650,inset 0 1px 0 #ffffff22}
-@media(max-width:650px){.holiday-garland{height:76px;opacity:.82}}
+@media(max-width:650px){.holiday-garland{top:64px;height:58px;opacity:.68}}
 @media(prefers-reduced-motion:reduce){.snow-effect{display:none}}
