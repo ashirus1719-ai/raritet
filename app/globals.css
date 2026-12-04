@@ -210,5 +210,17 @@ html.holiday-mode .site-header nav a[aria-current=page]:after{background:linear-
 .holiday-garland .holiday-lights{top:0}
 .hg-twinkle{animation:hg-twinkle 2.6s ease-in-out infinite}
 @keyframes hg-twinkle{0%,100%{opacity:1}50%{opacity:.35}}
-@media(max-width:650px){.holiday-garland{--hg-top:64px}.holiday-garland.hg-about{--hg-top:66px}.holiday-garland .hg-svg{max-height:56px}}
+@media(max-width:650px){.holiday-garland{--hg-top:64px}.holiday-garland.hg-about{--hg-top:60px}.holiday-garland .hg-svg{width:167%;max-height:none;transform:scale(.6);transform-origin:0 0}}
 @media(prefers-reduced-motion:reduce){.hg-twinkle{animation:none}}
+
+/* ── Edge sprigs mid-page + string of lights along the top of every footer ── */
+html.holiday-mode body{position:relative}
+.holiday-edges{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.holiday-sprig{position:absolute;width:clamp(110px,10vw,170px);filter:drop-shadow(0 6px 6px #1a140a33)}
+.holiday-sprig svg{display:block;width:100%;height:auto}
+.holiday-sprig.hg-r{right:0}
+.holiday-sprig.hg-l{left:0;transform:scaleX(-1)}
+@media(max-width:899px){.holiday-edges{display:none}}
+html.holiday-mode footer{position:relative}
+html.holiday-mode footer::before{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:34px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='34' viewBox='0 0 200 34'%3E%3Cpath d='M0 2Q100 42 200 2' fill='none' stroke='%23b8954a' stroke-width='1.4'/%3E%3Crect x='21.5' y='6.2' width='5' height='4' rx='1' fill='%23394a3e'/%3E%3Cellipse cx='24.0' cy='15.2' rx='4.2' ry='6' fill='%23ffd36e'/%3E%3Cellipse cx='22.8' cy='13.2' rx='1.2' ry='1.8' fill='white' fill-opacity='.7'/%3E%3Crect x='71.5' y='11.3' width='5' height='4' rx='1' fill='%23394a3e'/%3E%3Cellipse cx='74.0' cy='20.3' rx='4.2' ry='6' fill='%23ff5a4a'/%3E%3Cellipse cx='72.8' cy='18.3' rx='1.2' ry='1.8' fill='white' fill-opacity='.7'/%3E%3Crect x='123.5' y='11.3' width='5' height='4' rx='1' fill='%23394a3e'/%3E%3Cellipse cx='126.0' cy='20.3' rx='4.2' ry='6' fill='%235fe08a'/%3E%3Cellipse cx='124.8' cy='18.3' rx='1.2' ry='1.8' fill='white' fill-opacity='.7'/%3E%3Crect x='173.5' y='6.2' width='5' height='4' rx='1' fill='%23394a3e'/%3E%3Cellipse cx='176.0' cy='15.2' rx='4.2' ry='6' fill='%239fdcff'/%3E%3Cellipse cx='174.8' cy='13.2' rx='1.2' ry='1.8' fill='white' fill-opacity='.7'/%3E%3C/svg%3E") repeat-x 0 0/200px 34px;animation:hg-twinkle 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){html.holiday-mode footer::before{animation:none}}

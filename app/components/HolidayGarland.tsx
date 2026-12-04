@@ -120,17 +120,39 @@ function Frost() {
   </svg>;
 }
 
+const SPRIG_TONES: Record<Variant, [string, string, string]> = {
+  bulbs: ["#c72f2a", "#e2b04a", "#2f7a4a"], icicles: ["#9fcdf0", "#f6efe2", "#c72f2a"], fir: ["#e2b04a", "#c72f2a", "#e2b04a"],
+  bunting: ["#2f7a4a", "#c72f2a", "#e2b04a"], stars: ["#e2b04a", "#2f7a4a", "#c72f2a"], frost: ["#9fcdf0", "#c72f2a", "#f6efe2"],
+};
+
+// A fir sprig with baubles poking in from the page edge; mirrored for the left side.
+function Sprig({ tones, id }: { tones: [string, string, string]; id: string }) {
+  const needles = Array.from({ length: 9 }, (_, i) => { const x = 8 + i * 12; return `M${x} 44l-9 -15M${x} 44l-9 16M${x} 44l-12 0`; }).join("");
+  return <svg viewBox="0 0 120 96" aria-hidden="true">
+    <path d="M120 44H4" stroke="#18492f" strokeWidth="5" strokeLinecap="round" />
+    <path d={needles} stroke="#2a6a45" strokeWidth="4.2" strokeLinecap="round" fill="none" />
+    <path d={needles} stroke="#3f8f5f" strokeWidth="1.4" strokeLinecap="round" fill="none" transform="translate(1 -1)" />
+    {[[34, 18], [74, 70]].map(([x, l], i) => <g key={i}><path d={`M${x} 44V${44 + l}`} stroke="#c9a55a" strokeWidth="1" /><circle cx={x} cy={44 + l + 8} r="8" fill={tones[i]} stroke="#0003" strokeWidth=".6" /><circle cx={x - 2.5} cy={44 + l + 5.5} r="2.4" fill="#fff" fillOpacity=".55" /></g>)}
+    {[[56, 38], [100, 52], [20, 52]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill="#c72f2a" stroke="#7d1b17" strokeWidth=".6" />)}
+    <circle id={id} cx="48" cy="40" r="2.2" fill={tones[2]} />
+  </svg>;
+}
+
 export default function HolidayGarland() {
   const enabled = useHolidaySeason();
   const path = usePathname() || "/";
   const variant = variantFor(path);
   if (!enabled || !variant) return null;
-  return <div className={`holiday-garland hg-${variant}${path.startsWith("/about") ? " hg-about" : ""}`} aria-hidden="true">
+  const tones = SPRIG_TONES[variant];
+  return <><div className="holiday-edges" aria-hidden="true">
+    <span className="holiday-sprig hg-r" style={{ top: "34%" }}><Sprig tones={tones} id="sp1" /></span>
+    <span className="holiday-sprig hg-l" style={{ top: "64%" }}><Sprig tones={[tones[1], tones[2], tones[0]]} id="sp2" /></span>
+  </div><div className={`holiday-garland hg-${variant}${path.startsWith("/about") ? " hg-about" : ""}`} aria-hidden="true">
     {variant === "bulbs" && <HolidayLights />}
     {variant === "fir" && <Fir />}
     {variant === "bunting" && <Bunting />}
     {variant === "icicles" && <Icicles />}
     {variant === "stars" && <Stars />}
     {variant === "frost" && <Frost />}
-  </div>;
+  </div></>;
 }
