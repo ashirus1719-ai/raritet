@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import MobileBottomNav from "./components/MobileBottomNav";
 import SnowEffect from "./components/SnowEffect";
+import HolidayGarland from "./components/HolidayGarland";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "cyrillic"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -56,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${inter.variable} h-full antialiased`}>
       <head><script dangerouslySetInnerHTML={{ __html: TABLET_VIEWPORT_SCRIPT }} /><script dangerouslySetInnerHTML={{ __html: HOLIDAY_MODE_SCRIPT }} /></head>
-      <body className="min-h-full">{children}<SnowEffect /><MobileBottomNav /></body>
+      <body className="min-h-full">{children}<HolidayGarland /><SnowEffect /><MobileBottomNav /></body>
     </html>
   );
 }

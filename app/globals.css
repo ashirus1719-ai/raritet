@@ -202,3 +202,13 @@ html.holiday-mode .site-header nav a[aria-current=page]:after{background:linear-
 }
 @media(prefers-reduced-motion:reduce){.holiday-bulb,.holiday-bauble,.holiday-snowdrift b,.holiday-badge span,.holiday-sparkles{animation:none}}
 @media(prefers-reduced-motion:reduce){.snow-effect{display:none}}
+
+/* ── Site-wide garlands (app/components/HolidayGarland.tsx): sit under the header on every page except the homepage ── */
+.holiday-garland{--hg-top:69px;position:absolute;z-index:6;top:var(--hg-top);left:0;right:0;height:0;pointer-events:none;overflow:visible}
+.holiday-garland.hg-about{--hg-top:90px}
+.holiday-garland .hg-svg{display:block;width:100%;filter:drop-shadow(0 4px 5px #1a140a33)}
+.holiday-garland .holiday-lights{top:0}
+.hg-twinkle{animation:hg-twinkle 2.6s ease-in-out infinite}
+@keyframes hg-twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:650px){.holiday-garland{--hg-top:64px}.holiday-garland.hg-about{--hg-top:66px}.holiday-garland .hg-svg{max-height:56px}}
+@media(prefers-reduced-motion:reduce){.hg-twinkle{animation:none}}
