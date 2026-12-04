@@ -36,6 +36,7 @@ export async function POST(request: NextRequest) {
     const customerPhone = typeof data.customerPhone === "string" ? data.customerPhone.trim() : "";
     const customerEmail = typeof data.customerEmail === "string" ? data.customerEmail.trim() : "";
     const note = typeof data.note === "string" ? data.note.trim() : "";
+    const promoCode = typeof data.promoCode === "string" ? data.promoCode.trim().toUpperCase() : "";
 
     if (!lines || customerName.length < 2 || customerName.length > 100 ||
       customerPhone.length < 7 || customerPhone.length > 30 || (customerEmail && (customerEmail.length > 254 || !/^\S+@\S+\.\S+$/.test(customerEmail))) || note.length > 500) {
@@ -54,8 +55,12 @@ export async function POST(request: NextRequest) {
     if (items.some(({ book }) => !Number.isSafeInteger(book.priceKgs) || book.priceKgs <= 0)) return NextResponse.json({ error: "invalidPrice" }, { status: 400 });
     const short = items.find(({ book, quantity }) => book.stock !== null && book.stock < quantity);
     if (short) return NextResponse.json({ error: "outOfStock", slug: short.book.slug, available: Math.max(0, short.book.stock ?? 0) }, { status: 409 });
-    const totalKgs = items.reduce((sum, item) => sum + item.lineTotalKgs, 0);
-    if (totalKgs > MAX_TOTAL_KGS) return NextResponse.json({ error: "invalidOrder" }, { status: 400 });
+    const subtotalKgs = items.reduce((sum, item) => sum + item.lineTotalKgs, 0);
+    if (subtotalKgs > MAX_TOTAL_KGS) return NextResponse.json({ error: "invalidOrder" }, { status: 400 });
+    const promo = promoCode ? await prisma.raritetPromoCode.findUnique({ where: { code: promoCode }, select: { percent: true, active: true } }) : null;
+    if (promoCode && !promo?.active) return NextResponse.json({ error: "invalidPromo" }, { status: 400 });
+    const discountKgs = promo ? Math.floor(subtotalKgs * promo.percent / 100) : 0;
+    const totalKgs = subtotalKgs - discountKgs;
 
     const accessToken = createOrderAccessToken();
     const orderNumber = `R-${Date.now().toString(36).toUpperCase()}-${randomBytes(3).toString("hex").toUpperCase()}`;
@@ -73,6 +78,8 @@ export async function POST(request: NextRequest) {
         status: "pending_payment",
         paymentStatus: "pending",
         totalKgs,
+        discountKgs,
+        promoCode: promo ? promoCode : null,
         currency: "KGS",
         reservationExpiresAt: new Date(Date.now() + 30 * 60 * 1000),
         items: {

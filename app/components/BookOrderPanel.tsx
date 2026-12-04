@@ -9,6 +9,7 @@ type OrderView = {
   status: string;
   paymentStatus: string;
   totalKgs: number;
+  discountKgs: number;
   reservationExpiresAt: string;
   items: { titleSnapshot: string; quantity: number; unitPriceKgs: number; lineTotalKgs: number }[];
 };
@@ -67,6 +68,7 @@ export default function BookOrderPanel({ initialOrder }: { initialOrder: OrderVi
     <>
       <div className={styles.orderItems}>
         {order.items.map((item, index) => <div key={`${item.titleSnapshot}-${index}`}><span>{item.titleSnapshot} × {item.quantity}</span><strong>{item.lineTotalKgs.toLocaleString("ru-RU")} сом</strong></div>)}
+        {order.discountKgs > 0 && <div><span>Скидка по промокоду</span><strong>−{order.discountKgs.toLocaleString("ru-RU")} сом</strong></div>}
         <div className={styles.orderTotal}><span>К оплате</span><strong>{order.totalKgs.toLocaleString("ru-RU")} сом</strong></div>
       </div>
       <p className={styles.orderPaymentState} role="status">{paid ? "Оплата подтверждена. Мы свяжемся с вами по указанному телефону." : "Заказ ожидает оплаты через Finik QR."}</p>

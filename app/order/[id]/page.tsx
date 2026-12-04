@@ -14,7 +14,7 @@ export default async function BookOrderPage({ params }: { params: Promise<{ id: 
   const accessToken = cookieStore.get(ORDER_ACCESS_COOKIE)?.value;
   const order = await prisma.raritetBookOrder.findUnique({
     where: { id: BigInt(id) },
-    select: { id: true, orderNumber: true, accessTokenHash: true, status: true, paymentStatus: true, totalKgs: true, reservationExpiresAt: true, items: { select: { titleSnapshot: true, quantity: true, unitPriceKgs: true, lineTotalKgs: true } } },
+    select: { id: true, orderNumber: true, accessTokenHash: true, status: true, paymentStatus: true, totalKgs: true, discountKgs: true, reservationExpiresAt: true, items: { select: { titleSnapshot: true, quantity: true, unitPriceKgs: true, lineTotalKgs: true } } },
   });
   if (!order || !matchesOrderAccessToken(accessToken, order.accessTokenHash)) notFound();
 
@@ -30,6 +30,7 @@ export default async function BookOrderPage({ params }: { params: Promise<{ id: 
           status: order.status,
           paymentStatus: order.paymentStatus,
           totalKgs: order.totalKgs,
+          discountKgs: order.discountKgs,
           reservationExpiresAt: order.reservationExpiresAt.toISOString(),
           items: order.items,
         }} />

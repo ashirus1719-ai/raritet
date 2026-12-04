@@ -7,6 +7,7 @@ import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import BookCover from "@/app/components/BookCover";
 import { cartCount, cartTotal, clearCart, maxQuantityFor, removeFromCart, setCartQuantity, useCart } from "@/lib/cart";
 import styles from "./Cart.module.css";
+import PromoCodeField from "./PromoCodeField";
 
 const formatPrice = (value: number) => new Intl.NumberFormat("ru-RU").format(value);
 
@@ -22,6 +23,7 @@ export default function CartView() {
   const items = useCart();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [promoPercent, setPromoPercent] = useState(0);
   const count = cartCount(items);
   const total = cartTotal(items);
 
@@ -40,6 +42,7 @@ export default function CartView() {
           customerPhone: form.get("customerPhone"),
           customerEmail: form.get("customerEmail"),
           note: form.get("note"),
+          promoCode: form.get("promoCode"),
         }),
       });
       const result = await response.json();
@@ -52,6 +55,8 @@ export default function CartView() {
         const titles = items.filter((item) => result.slugs.includes(item.slug)).map((item) => `«${item.title}»`).join(", ");
         removeFromCart(result.slugs);
         setError(`${titles || "Некоторые книги"} больше нет в каталоге — мы убрали их из корзины. Проверьте заказ и отправьте снова.`);
+      } else if (result.error === "invalidPromo") {
+        setError("Промокод уже недействителен. Проверьте код и попробуйте снова.");
       } else if (result.error === "outOfStock") {
         const item = items.find((entry) => entry.slug === result.slug);
         if (item && typeof result.available === "number") setCartQuantity(item.slug, result.available);
@@ -111,7 +116,8 @@ export default function CartView() {
           <div className={styles.summaryRows}>
             <div><span>Книги ({count})</span><span>{formatPrice(total)} сом</span></div>
             <div><span>Получение</span><span>Самовывоз, бесплатно</span></div>
-            <div className={styles.summaryTotal}><span>Итого</span><strong>{formatPrice(total)} сом</strong></div>
+            {promoPercent > 0 && <div><span>Скидка ({promoPercent}%)</span><span>−{formatPrice(Math.floor(total * promoPercent / 100))} сом</span></div>}
+            <div className={styles.summaryTotal}><span>Итого</span><strong>{formatPrice(total - Math.floor(total * promoPercent / 100))} сом</strong></div>
           </div>
           <form className={styles.checkoutForm} onSubmit={submit}>
             <h2>Оформление заказа</h2>
@@ -119,6 +125,7 @@ export default function CartView() {
             <label>Телефон<input name="customerPhone" required minLength={7} maxLength={30} type="tel" autoComplete="tel" placeholder="+996 …" /></label>
             <label>Электронная почта <span>необязательно</span><input name="customerEmail" type="email" maxLength={254} autoComplete="email" /></label>
             <label>Комментарий <span>необязательно</span><textarea name="note" rows={2} maxLength={500} /></label>
+            <PromoCodeField onPercent={setPromoPercent} />
             <p className={styles.checkoutNote}>Самовывоз из книжного магазина «Раритет» в Бишкеке. Оплатите заказ через Finik QR в течение 30 минут — книги закрепляются за вами после оплаты.</p>
             {error && <p className={styles.checkoutError} role="alert">{error}</p>}
             <button type="submit" disabled={busy}>{busy ? "Создаём заказ…" : "Перейти к оплате"}</button>

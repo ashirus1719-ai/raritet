@@ -2,13 +2,15 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, BookMarked, Building2, CheckCircle2, ExternalLink, EyeOff, Home, Lock, LogOut, MapPin, PackageX, Pencil, Phone, Plus, Search, Star, Trash2, X, ShoppingBag, Users } from "lucide-react";
+import { BookOpen, BookMarked, Building2, CheckCircle2, ExternalLink, EyeOff, Home, Lock, LogOut, MapPin, PackageX, Pencil, Phone, Plus, Search, Star, Trash2, X, ShoppingBag, Users, Snowflake, Tag } from "lucide-react";
 import { signOut } from "next-auth/react";
 import BookCover from "../components/BookCover";
 import ContentEditor from "./ContentEditor";
 import ImageUpload from "./ImageUpload";
 import AdminOrdersPanel from "./AdminOrdersPanel";
 import AdminUsersPanel from "./AdminUsersPanel";
+import AdminHolidayPanel from "./AdminHolidayPanel";
+import AdminPromosPanel from "./AdminPromosPanel";
 import s from "./admin.module.css";
 
 type Book = {
@@ -34,7 +36,7 @@ type Book = {
   sortOrder: number;
 };
 
-type Tab = "books" | "home" | "about" | "stores" | "contacts" | "orders" | "users";
+type Tab = "books" | "home" | "about" | "stores" | "contacts" | "orders" | "users" | "holidays" | "promos";
 
 const TONES: [string, string][] = [["forest", "Лесной зелёный"], ["terracotta", "Терракота"], ["indigo", "Индиго"], ["plum", "Слива"], ["ochre", "Охра"], ["sage", "Шалфей"]];
 const empty: Partial<Book> = { slug: "", title: "", author: "", description: "", publisher: "", category: "Без категории", priceKgs: 0, coverTone: "forest", isFeatured: false, isPublished: true, sortOrder: 100 };
@@ -47,6 +49,8 @@ const NAV: { key: Tab; label: string; short?: string; Icon: React.ComponentType;
   { key: "contacts", label: "Контакты", short: "Связь", Icon: Phone, title: "Контакты", subtitle: "Телефон, почта и соцсети в футере сайта" },
   { key: "orders", label: "Заказы", Icon: ShoppingBag, title: "Оплаченные заказы", subtitle: "Новые оплаты появляются здесь автоматически" },
   { key: "users", label: "Пользователи", short: "Люди", Icon: Users, title: "Пользователи", subtitle: "Поиск пользователей и управление правами администраторов" },
+  { key: "holidays", label: "Управление праздниками", short: "Праздники", Icon: Snowflake, title: "Управление праздниками", subtitle: "Настройка сезонного оформления сайта" },
+  { key: "promos", label: "Промокоды", Icon: Tag, title: "Промокоды", subtitle: "Создание и управление процентными скидками" },
 ];
 
 const slugify = (t: string) => {
@@ -184,6 +188,8 @@ export default function AdminDashboard() {
         {["home", "about", "stores", "contacts"].includes(tab) && <ContentEditor key={tab} section={tab as "home" | "about" | "stores" | "contacts"} notify={notify} />}
         {tab === "orders" && <AdminOrdersPanel />}
         {tab === "users" && <AdminUsersPanel />}
+        {tab === "holidays" && <AdminHolidayPanel notify={notify} />}
+        {tab === "promos" && <AdminPromosPanel notify={notify} />}
 
         {tab === "books" && <>
           <div className={s.stats}>

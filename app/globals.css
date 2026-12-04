@@ -145,3 +145,8 @@
 html,body{overflow-x:clip}
 .site-header nav a{white-space:nowrap}
 .site-header nav a.nav-admin{color:#8a6a2f;font-weight:600}
+/* Light seasonal snow, kept above page content without intercepting clicks. */
+.snow-effect{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none}
+.snow-effect i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff9;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(22px,105vh,0)}}
+@media(prefers-reduced-motion:reduce){.snow-effect{display:none}}
