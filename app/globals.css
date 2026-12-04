@@ -192,10 +192,9 @@ html.holiday-mode .site-header nav a[aria-current=page]:after{background:linear-
 
 @media(max-width:900px){.holiday-bauble:nth-child(n+4){display:none}}
 @media(max-width:650px){
-  .holiday-lights{top:66px;height:24px}
+  .holiday-lights{top:62px;height:32px}
   .holiday-baubles{top:66px}
-  .holiday-bulb{scale:.9}
-  .holiday-bulb:nth-child(4n+3){display:none}
+  .holiday-bulb{scale:1}
   .holiday-baubles{display:none}
   .holiday-season .first-screen .hero-copy{padding-top:34px}
   .holiday-badge{margin-bottom:12px;padding:6px 12px;font-size:12px}
@@ -224,3 +223,5 @@ html.holiday-mode body{position:relative}
 html.holiday-mode footer{position:relative}
 html.holiday-mode footer::before{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:34px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='34' viewBox='0 0 200 34'%3E%3Cpath d='M0 2Q100 42 200 2' fill='none' stroke='%23b8954a' stroke-width='1.4'/%3E%3Crect x='21.5' y='6.2' width='5' height='4' rx='1' fill='%23394a3e'/%3E%3Cellipse cx='24.0' cy='15.2' rx='4.2' ry='6' fill='%23ffd36e'/%3E%3Cellipse cx='22.8' cy='13.2' rx='1.2' ry='1.8' fill='white' fill-opacity='.7'/%3E%3Crect x='71.5' y='11.3' width='5' height='4' rx='1' fill='%23394a3e'/%3E%3Cellipse cx='74.0' cy='20.3' rx='4.2' ry='6' fill='%23ff5a4a'/%3E%3Cellipse cx='72.8' cy='18.3' rx='1.2' ry='1.8' fill='white' fill-opacity='.7'/%3E%3Crect x='123.5' y='11.3' width='5' height='4' rx='1' fill='%23394a3e'/%3E%3Cellipse cx='126.0' cy='20.3' rx='4.2' ry='6' fill='%235fe08a'/%3E%3Cellipse cx='124.8' cy='18.3' rx='1.2' ry='1.8' fill='white' fill-opacity='.7'/%3E%3Crect x='173.5' y='6.2' width='5' height='4' rx='1' fill='%23394a3e'/%3E%3Cellipse cx='176.0' cy='15.2' rx='4.2' ry='6' fill='%239fdcff'/%3E%3Cellipse cx='174.8' cy='13.2' rx='1.2' ry='1.8' fill='white' fill-opacity='.7'/%3E%3C/svg%3E") repeat-x 0 0/200px 34px;animation:hg-twinkle 2.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){html.holiday-mode footer::before{animation:none}}
+.holiday-lights.lights-phone{display:none}
+@media(max-width:650px){.holiday-lights.lights-wide{display:none}.holiday-lights.lights-phone{display:block}.holiday-garland .holiday-lights{top:0}}

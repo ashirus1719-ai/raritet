@@ -2,22 +2,26 @@
 // under the header, glass baubles swinging on threads, and a snowdrift along the bottom.
 // Everything is aria-hidden and ignores the pointer.
 
-const SCALLOPS = 7;
 const SAG = 26; // px the wire droops in the middle of each scallop
 const BULB_COLORS = ["gold", "red", "green", "ice"] as const;
 
-const wirePath = Array.from({ length: SCALLOPS }, (_, i) => {
-  const x0 = (i / SCALLOPS) * 100, x1 = ((i + 1) / SCALLOPS) * 100;
-  return `${i === 0 ? `M${x0} 2` : ""} Q${(x0 + x1) / 2} ${2 + SAG * 2} ${x1} 2`;
-}).join(" ");
-
-// Same curve as the wire: y = 2 + 4·SAG·t(1−t), lowest point at t = .5.
-const bulbs = Array.from({ length: SCALLOPS }, (_, i) => [0.18, 0.39, 0.61, 0.82].map((t) => {
-  const x = ((i + t) / SCALLOPS) * 100;
-  const y = 2 + 4 * SAG * t * (1 - t);
-  const tilt = (0.5 - t) * -38; // bulbs lean with the wire
-  return { x, y, tilt };
-})).flat();
+// Wire + bulbs for a given number of scallops; phones get fewer, wider scallops so every colour stays visible.
+function buildLights(scallops: number) {
+  const wirePath = Array.from({ length: scallops }, (_, i) => {
+    const x0 = (i / scallops) * 100, x1 = ((i + 1) / scallops) * 100;
+    return `${i === 0 ? `M${x0} 2` : ""} Q${(x0 + x1) / 2} ${2 + SAG * 2} ${x1} 2`;
+  }).join(" ");
+  // Same curve as the wire: y = 2 + 4·SAG·t(1−t), lowest point at t = .5.
+  const bulbs = Array.from({ length: scallops }, (_, i) => [0.18, 0.39, 0.61, 0.82].map((t) => {
+    const x = ((i + t) / scallops) * 100;
+    const y = 2 + 4 * SAG * t * (1 - t);
+    const tilt = (0.5 - t) * -38; // bulbs lean with the wire
+    return { x, y, tilt };
+  })).flat();
+  return { wirePath, bulbs };
+}
+const DESKTOP_LIGHTS = buildLights(7);
+const PHONE_LIGHTS = buildLights(3);
 
 const baubles = [
   { right: "5%", length: 130, size: 60, tone: "red", delay: 0 },
@@ -57,11 +61,15 @@ function Star() {
   </svg>;
 }
 
-export function HolidayLights() {
-  return <div className="holiday-lights" aria-hidden="true">
-    <svg className="holiday-wire" viewBox={`0 0 100 ${SAG + 6}`} preserveAspectRatio="none"><path d={wirePath} vectorEffect="non-scaling-stroke" /></svg>
-    {bulbs.map((b, i) => <span key={i} className={`holiday-bulb bulb-${BULB_COLORS[i % BULB_COLORS.length]}`} style={{ left: `${b.x}%`, top: `${b.y}px`, rotate: `${b.tilt}deg`, animationDelay: `${-((i * 0.73) % 2.8)}s` }} />)}
+function LightsSet({ cls, data }: { cls: string; data: ReturnType<typeof buildLights> }) {
+  return <div className={`holiday-lights ${cls}`}>
+    <svg className="holiday-wire" viewBox={`0 0 100 ${SAG + 6}`} preserveAspectRatio="none"><path d={data.wirePath} vectorEffect="non-scaling-stroke" /></svg>
+    {data.bulbs.map((b, i) => <span key={i} className={`holiday-bulb bulb-${BULB_COLORS[i % BULB_COLORS.length]}`} style={{ left: `${b.x}%`, top: `${b.y}px`, rotate: `${b.tilt}deg`, animationDelay: `${-((i * 0.73) % 2.8)}s` }} />)}
   </div>;
+}
+
+export function HolidayLights() {
+  return <><LightsSet cls="lights-wide" data={DESKTOP_LIGHTS} /><LightsSet cls="lights-phone" data={PHONE_LIGHTS} /></>;
 }
 
 export function HolidayBaubles() {
