@@ -26,7 +26,7 @@ export default function SnowEffect() {
   return <div className="snow-effect" aria-hidden="true">{Array.from({ length: 125 }, (_, i) => {
     const layer = i % 3;
     const duration = layer === 0 ? 7 + (i * 7) % 7 : layer === 1 ? 11 + (i * 5) % 9 : 15 + (i * 3) % 10;
-    const size = layer === 0 ? 7 + i % 6 : layer === 1 ? 5 + i % 5 : 3 + i % 3;
+    const size = layer === 0 ? 9 + i % 7 : layer === 1 ? 6 + i % 5 : 4 + i % 4;
     return <span key={i} className={`snow-flake snow-flake-${layer}`} style={{ left: `${(i * 47 + 11) % 100}%`, animationDelay: `-${(i * 1.31) % duration}s`, animationDuration: `${duration}s`, width: `${size}px`, height: `${size}px` }}>
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
