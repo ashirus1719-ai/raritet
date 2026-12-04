@@ -147,6 +147,10 @@ html,body{overflow-x:clip}
 .site-header nav a.nav-admin{color:#8a6a2f;font-weight:600}
 /* Light seasonal snow, kept above page content without intercepting clicks. */
 .snow-effect{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none}
-.snow-effect i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff9;animation:snowfall linear infinite}
-@keyframes snowfall{to{transform:translate3d(22px,105vh,0)}}
+.snow-effect .snow-flake{position:absolute;top:-24px;display:block;color:#fff;animation:snowfall linear infinite;will-change:transform}
+.snow-flake svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 2px #fff9)}
+.snow-flake-0{z-index:3;opacity:.9;filter:drop-shadow(0 0 3px #fff9)}
+.snow-flake-1{z-index:2;opacity:.65;filter:blur(.2px)}
+.snow-flake-2{z-index:1;opacity:.38;filter:blur(.65px)}
+@keyframes snowfall{0%{transform:translate3d(-8px,-2vh,0) rotate(0deg)}25%{transform:translate3d(14px,24vh,0) rotate(24deg)}50%{transform:translate3d(-5px,51vh,0) rotate(46deg)}75%{transform:translate3d(18px,77vh,0) rotate(70deg)}100%{transform:translate3d(2px,105vh,0) rotate(92deg)}}
 @media(prefers-reduced-motion:reduce){.snow-effect{display:none}}
