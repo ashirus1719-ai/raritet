@@ -202,3 +202,31 @@ html.holiday-mode .site-header nav a[aria-current=page]:after{background:linear-
 }
 @media(prefers-reduced-motion:reduce){.holiday-bulb,.holiday-bauble,.holiday-snowdrift b,.holiday-badge span,.holiday-sparkles{animation:none}}
 @media(prefers-reduced-motion:reduce){.snow-effect{display:none}}
+
+/* ── New Year buttons on every page ──
+   CSS modules (about, stores, catalog, admin) hardcode their own greens, so the --green override above misses them.
+   Attribute selectors reach those hashed class names; everything is scoped to html.holiday-mode, so normal mode is untouched. */
+html.holiday-mode .button-primary,
+html.holiday-mode [class*="ctaButton"],
+html.holiday-mode [class*="heroButton"],
+html.holiday-mode [class*="actionButton"][class*="primary"],
+html.holiday-mode [class*="contactBtn"]:not([class*="secondary"]),
+html.holiday-mode [class*="_button__"],
+html.holiday-mode [class*="__button"],
+html.holiday-mode [class*="_btn__"]:not([class*="Ghost"]):not([class*="Danger"]):not([class*="Side"]),
+html.holiday-mode [class*="__btn"]:not([class*="Ghost"]):not([class*="Danger"]):not([class*="Side"]),
+html.holiday-mode [class*="activeChip"],
+html.holiday-mode [class*="categoryChips"] button:hover,
+html.holiday-mode [class*="empty"] button{background:linear-gradient(135deg,#b23a30 0%,#83221b 100%)!important;border-color:#83221b;color:#fff;box-shadow:0 8px 22px #a8493650,inset 0 1px 0 #ffffff33}
+html.holiday-mode .button-primary:hover,
+html.holiday-mode [class*="ctaButton"]:hover,
+html.holiday-mode [class*="heroButton"]:hover,
+html.holiday-mode [class*="actionButton"][class*="primary"]:hover,
+html.holiday-mode [class*="contactBtn"]:not([class*="secondary"]):hover,
+html.holiday-mode [class*="_button__"]:hover,
+html.holiday-mode [class*="__button"]:hover,
+html.holiday-mode [class*="_btn__"]:not([class*="Ghost"]):not([class*="Danger"]):not([class*="Side"]):hover,
+html.holiday-mode [class*="__btn"]:not([class*="Ghost"]):not([class*="Danger"]):not([class*="Side"]):hover{background:linear-gradient(135deg,#bb4236 0%,#8e271f 100%)!important}
+html.holiday-mode [class*="actionButton"][class*="secondary"],
+html.holiday-mode [class*="contactBtn"][class*="secondary"]{color:#a3302a;border-color:#e3c9c4;background:#fff8f6}
+html.holiday-mode .button-outline{border-color:#a3302a;color:#a3302a}
