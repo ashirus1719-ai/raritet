@@ -21,7 +21,7 @@
 .inner {
   display: grid;
   grid-template-columns: 1.45fr .8fr 1.25fr 1fr;
-  gap: 26px clamp(20px, 2.4vw, 38px);
+  gap: 26px clamp(20px, calc(2.4vw / var(--zf, 1)), 38px);
   padding: 28px 0 24px;
 }
 

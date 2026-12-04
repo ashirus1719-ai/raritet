@@ -29,9 +29,9 @@
 .buyUnavailable{margin:16px 0 0;color:#9d4035;font-weight:650;line-height:1.5}
 
 /* Cart page */
-.cartPage{max-width:1240px;margin:0 auto;padding:24px clamp(20px,4vw,48px) 56px}
+.cartPage{max-width:1240px;margin:0 auto;padding:24px clamp(20px,calc(4vw / var(--zf, 1)),48px) 56px}
 .cartBack{display:inline-flex;align-items:center;gap:7px;color:#315d48;font-size:13px;font-weight:650}
-.cartPage h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:12px 0 22px;color:var(--green);font:500 clamp(36px,4.5vw,54px)/1 var(--serif,Georgia,serif);letter-spacing:-.04em}
+.cartPage h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:12px 0 22px;color:var(--green);font:500 clamp(36px,calc(4.5vw / var(--zf, 1)),54px)/1 var(--serif,Georgia,serif);letter-spacing:-.04em}
 .cartPage h1 span{color:#7b776a;font:400 15px var(--sans,Arial,sans-serif);letter-spacing:0}
 .cartLayout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
 .cartList{display:grid;gap:12px;margin:0;padding:0;list-style:none}

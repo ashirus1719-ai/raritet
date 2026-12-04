@@ -50,13 +50,18 @@ if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.ad
 else window.addEventListener("orientationchange",fit);
 })();`;
 
+// Wide desktop screens (e.g. 1920px at 100% Windows scale) show the site noticeably smaller than a 1536px-wide viewport,
+// which is the reference look (1920px at 125%). Scale the page so every wide screen looks the same.
+// Only widths above 1536px are scaled up; laptops, tablets and phones are untouched.
+const WIDE_SCREEN_SCRIPT = `(function(){var B=1536,d=document.documentElement;function z(){var w=window.innerWidth;var k=w>B?Math.round(w/B*1000)/1000:1;d.style.zoom=k>1?String(k):"";d.style.setProperty("--zf",String(k));}z();addEventListener("resize",z);})();`;
+
 // Applies the remembered holiday palette before first paint; SnowEffect keeps it in sync with the admin setting.
 const HOLIDAY_MODE_SCRIPT = `try{if(localStorage.getItem("raritet-holiday")==="1")document.documentElement.classList.add("holiday-mode")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${inter.variable} h-full antialiased`}>
-      <head><script dangerouslySetInnerHTML={{ __html: TABLET_VIEWPORT_SCRIPT }} /><script dangerouslySetInnerHTML={{ __html: HOLIDAY_MODE_SCRIPT }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: TABLET_VIEWPORT_SCRIPT }} /><script dangerouslySetInnerHTML={{ __html: HOLIDAY_MODE_SCRIPT }} /><script dangerouslySetInnerHTML={{ __html: WIDE_SCREEN_SCRIPT }} /></head>
       <body className="min-h-full">{children}<HolidayGarland /><SnowEffect /><MobileBottomNav /></body>
     </html>
   );

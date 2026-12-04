@@ -1,12 +1,12 @@
 .page {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zf, 1));
   background: var(--bg);
 }
 
 .article {
   width: min(900px, calc(100% - 40px));
   margin: 44px auto 72px;
-  padding: clamp(26px, 6vw, 64px);
+  padding: clamp(26px, calc(6vw / var(--zf, 1)), 64px);
   border: 1px solid var(--line);
   border-radius: 18px;
   background: #fbf7f0;
@@ -25,7 +25,7 @@
 .article h1 {
   margin: 0 0 12px;
   color: var(--ink);
-  font: 600 clamp(32px, 6vw, 46px)/1.1 var(--serif);
+  font: 600 clamp(32px, calc(6vw / var(--zf, 1)), 46px)/1.1 var(--serif);
   letter-spacing: -.035em;
 }
 
