@@ -1,27 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useHolidaySeason } from "./useHolidaySeason";
 
 export default function SnowEffect() {
-  const [enabled, setEnabled] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    const sync = async () => {
-      try {
-        const res = await fetch("/api/holiday", { cache: "no-store" });
-        const data = await res.json();
-        const now = new Date();
-        const day = now.getMonth() === 11 ? now.getDate() : now.getMonth() === 0 ? now.getDate() + 31 : 0;
-        if (alive) setEnabled(Boolean(data.forceSnow) || (day >= 25 && day <= 38));
-      } catch {
-        const now = new Date();
-        const day = now.getMonth() === 11 ? now.getDate() : now.getMonth() === 0 ? now.getDate() + 31 : 0;
-        if (alive) setEnabled(day >= 25 && day <= 38);
-      }
-    };
-    void sync();
-    return () => { alive = false; };
-  }, []);
+  const enabled = useHolidaySeason();
   if (!enabled) return null;
   return <div className="snow-effect" aria-hidden="true">{Array.from({ length: 125 }, (_, i) => {
     const layer = i % 3;

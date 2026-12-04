@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HolidayBadge, HolidayBaubles, HolidayLights, HolidaySnowdrift } from "@/app/components/HolidayDecor";
+import { useHolidaySeason } from "@/app/components/useHolidaySeason";
 import Link from "next/link";
 import SiteFooter from "@/app/components/SiteFooter";
 import { ArrowRight, BookOpen, FlaskConical, Gift, GraduationCap, Languages, Mountain, Search, Smile } from "lucide-react";
@@ -32,20 +34,13 @@ function Lines({ text }: { text: string }) {
 
 export default function Home() {
   const [home, setHome] = useState(defaultHome);
-  const [holidaySeason, setHolidaySeason] = useState(false);
+  const holidaySeason = useHolidaySeason();
   useEffect(() => {
     fetch("/api/content/home", { cache: "no-store" }).then((r) => r.json()).then((d) => setHome({ ...defaultHome, ...d })).catch(() => {});
-    fetch("/api/holiday", { cache: "no-store" }).then((r) => r.json()).then((d) => {
-      const now = new Date();
-      const day = now.getMonth() === 11 ? now.getDate() : now.getMonth() === 0 ? now.getDate() + 31 : 0;
-      setHolidaySeason(Boolean(d.forceSnow) || (day >= 25 && day <= 38));
-    }).catch(() => {});
   }, []);
   return <main className={`home-page${holidaySeason ? " holiday-season" : ""}`} id="top">
     <div className="first-screen">
-    {holidaySeason && <>
-      <div className="holiday-garland" aria-hidden="true"><img src="/images/holiday-garland.webp" alt="" /></div>
-    </>}
+    {holidaySeason && <><HolidayLights /><HolidayBaubles /><HolidaySnowdrift /></>}
     <header className="site-header">
       <Link className="wordmark" href="/" aria-label="Раритет — главная"><BookOpen className="brand-mark" size={37} strokeWidth={1.5} /><span>РАРИТЕТ<small>КНИГИ · КУЛЬТУРА · КЫРГЫЗСТАН</small></span></Link>
       <nav aria-label="Основная навигация"><Link href="/" aria-current="page">Главная</Link><Link href="/books">Каталог</Link><Link href="/about">О компании</Link><Link href="/stores">Магазины</Link><a href="#contacts">Контакты</a><AdminNavLink /></nav>
@@ -53,7 +48,7 @@ export default function Home() {
     </header>
 
     <section className="hero" aria-label="Книги Раритет">
-      <div className="hero-copy"><p className="eyebrow">{home.heroEyebrow}</p><h1><Lines text={home.heroTitle} /></h1><p className="hero-description"><Lines text={home.heroText} /></p><Link className="button button-primary" href="/books">Перейти в каталог <ArrowRight size={18} /></Link></div>
+      <div className="hero-copy">{holidaySeason && <HolidayBadge />}<p className="eyebrow">{home.heroEyebrow}</p><h1><Lines text={home.heroTitle} /></h1><p className="hero-description"><Lines text={home.heroText} /></p><Link className="button button-primary" href="/books">Перейти в каталог <ArrowRight size={18} /></Link></div>
       <div className="hero-controls" aria-hidden="true"><span className="active-dot"/><span/><span/></div>
     </section>
     </div>
@@ -64,7 +59,7 @@ export default function Home() {
 
     <section className="about-feature"><div className="store-photo" role="img" aria-label="Книжный магазин Раритет"/><div className="about-feature-copy"><p className="eyebrow">{home.aboutEyebrow}</p><h2>{home.aboutTitle}</h2><p>{home.aboutText}</p><Link className="button button-primary" href="/about">О компании <ArrowRight size={17}/></Link></div></section>
 
-    <section className="museum-banner"><div><p className="eyebrow">{home.museumEyebrow}</p><h2><Lines text={home.museumTitle} /></h2><p><Lines text={home.museumText} /></p><Link href="/stores">Узнать больше <ArrowRight size={16}/></Link></div></section>
+    <section className="museum-banner">{holidaySeason && <span className="holiday-sparkles" aria-hidden="true" />}<div><p className="eyebrow">{home.museumEyebrow}</p><h2><Lines text={home.museumTitle} /></h2><p><Lines text={home.museumText} /></p><Link href="/stores">Узнать больше <ArrowRight size={16}/></Link></div></section>
 
     <SiteFooter />
   </main>;
