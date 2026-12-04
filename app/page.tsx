@@ -44,11 +44,7 @@ export default function Home() {
   return <main className={`home-page${holidaySeason ? " holiday-season" : ""}`} id="top">
     <div className="first-screen">
     {holidaySeason && <>
-      <div className="holiday-garland" aria-hidden="true">
-        <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M-10 7 C180 7 190 55 360 55 S540 7 720 7 S900 55 1080 55 S1260 7 1450 7" /></svg>
-        {Array.from({ length: 25 }, (_, i) => <i key={i} style={{ left: `${i * 4.17}%`, top: `${7 + Math.sin(i / 24 * Math.PI * 2) * 22 + (i % 2) * 4}px`, animationDelay: `${(i % 7) * -.31}s` }} />)}
-      </div>
-      <div className="holiday-book-note" aria-hidden="true"><span>✦</span> Книги под ёлку</div>
+      <div className="holiday-garland" aria-hidden="true"><img src="/images/holiday-garland.webp" alt="" /></div>
     </>}
     <header className="site-header">
       <Link className="wordmark" href="/" aria-label="Раритет — главная"><BookOpen className="brand-mark" size={37} strokeWidth={1.5} /><span>РАРИТЕТ<small>КНИГИ · КУЛЬТУРА · КЫРГЫЗСТАН</small></span></Link>

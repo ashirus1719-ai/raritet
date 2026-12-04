@@ -153,17 +153,8 @@ html,body{overflow-x:clip}
 .snow-flake-1{z-index:2;opacity:.65;filter:blur(.2px)}
 .snow-flake-2{z-index:1;opacity:.38;filter:blur(.65px)}
 @keyframes snowfall{0%{transform:translate3d(-8px,-2vh,0) rotate(0deg)}25%{transform:translate3d(14px,24vh,0) rotate(24deg)}50%{transform:translate3d(-5px,51vh,0) rotate(46deg)}75%{transform:translate3d(18px,77vh,0) rotate(70deg)}100%{transform:translate3d(2px,105vh,0) rotate(92deg)}}
-.holiday-garland{position:absolute;z-index:5;top:58px;left:0;width:100%;height:70px;pointer-events:none}
-.holiday-garland svg{position:absolute;inset:0;width:100%;height:58px;overflow:visible}
-.holiday-garland path{fill:none;stroke:#183a2c;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 1px 1px #fff8)}
-.holiday-garland i{position:absolute;width:9px;height:12px;border:1px solid #ffffff75;border-radius:48% 48% 55% 55%;transform:translateX(-50%);background:#d6a548;box-shadow:0 0 9px 2px #ffdf8b99;animation:holiday-twinkle 3.6s ease-in-out infinite alternate}
-.holiday-garland i::before{content:"";position:absolute;left:2px;right:2px;top:-4px;height:4px;border-radius:2px 2px 0 0;background:#31533d}
-.holiday-garland i:nth-of-type(4n+1){background:#bd4742;box-shadow:0 0 9px 2px #ed756499;animation-duration:4.2s}
-.holiday-garland i:nth-of-type(4n+2){background:#f0d99b;box-shadow:0 0 10px 3px #fff0bd99;animation-duration:3.1s}
-.holiday-garland i:nth-of-type(4n+3){background:#54865b;box-shadow:0 0 9px 2px #7fb87588;animation-duration:4.8s}
-@keyframes holiday-twinkle{from{filter:brightness(.72);opacity:.75}to{filter:brightness(1.3);opacity:1}}
-.holiday-book-note{position:absolute;z-index:5;right:7%;bottom:17%;display:flex;align-items:center;gap:9px;padding:11px 17px;border:1px solid #d8bd82;border-radius:4px 15px 4px 15px;background:#173e2feF;color:#fff7e8;box-shadow:0 9px 24px #12281c42;font:500 14px var(--serif);letter-spacing:.03em;transform:rotate(-3deg)}
-.holiday-book-note span{color:#ecc879;font-size:19px}
+.holiday-garland{position:absolute;z-index:1;top:0;left:0;width:100%;height:clamp(74px,11vw,155px);pointer-events:none;filter:drop-shadow(0 5px 10px #16261c30)}
+.holiday-garland img{display:block;width:100%;height:100%;object-fit:fill}
 .holiday-season .hero .button-primary{box-shadow:0 8px 22px #a8493650,inset 0 1px 0 #ffffff22}
-@media(max-width:650px){.holiday-garland{top:60px;height:48px}.holiday-garland svg{height:45px}.holiday-garland i{width:7px;height:9px}.holiday-book-note{right:20px;bottom:20%;padding:8px 12px;font-size:11px}.holiday-book-note span{font-size:15px}}
+@media(max-width:650px){.holiday-garland{height:76px;opacity:.82}}
 @media(prefers-reduced-motion:reduce){.snow-effect{display:none}}
