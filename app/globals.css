@@ -153,9 +153,9 @@ html,body{overflow-x:clip}
 .snow-flake-1{z-index:2;opacity:.65;filter:blur(.2px)}
 .snow-flake-2{z-index:1;opacity:.38;filter:blur(.65px)}
 @keyframes snowfall{0%{transform:translate3d(-8px,-2vh,0) rotate(0deg)}25%{transform:translate3d(14px,24vh,0) rotate(24deg)}50%{transform:translate3d(-5px,51vh,0) rotate(46deg)}75%{transform:translate3d(18px,77vh,0) rotate(70deg)}100%{transform:translate3d(2px,105vh,0) rotate(92deg)}}
-/* ── New Year palette: in holiday mode the site accent turns from forest green to festive red ── */
-html.holiday-mode{--green:#a3302a;--green-hover:#bf3d33}
-html.holiday-mode .brand-mark{fill:#a3302a14}
+/* ── New Year palette: forest green base (buttons, text) + red/gold accents only ── */
+html.holiday-mode{--green:#173f2e;--green-hover:#24563e}
+html.holiday-mode .brand-mark{fill:#a3302a1a;color:#173f2e}
 html.holiday-mode .site-header nav a[aria-current=page]:after{background:linear-gradient(90deg,#a3302a,#c9a55a)}
 
 /* ── New Year decorations (homepage, see app/components/HolidayDecor.tsx) ── */
@@ -184,9 +184,9 @@ html.holiday-mode .site-header nav a[aria-current=page]:after{background:linear-
 .holiday-badge span{color:#c9a55a;font-size:10px;animation:badge-star 2.4s ease-in-out infinite}
 .holiday-badge span:last-child{animation-delay:-1.2s}
 @keyframes badge-star{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
-.holiday-season .hero .button-primary{background:linear-gradient(135deg,#b23a30 0%,#83221b 100%);border-color:#83221b;box-shadow:0 8px 22px #a8493650,inset 0 1px 0 #ffffff33}
+.holiday-season .hero .button-primary{background:linear-gradient(135deg,#24563e 0%,#173f2e 100%);border:1px solid #c9a55a;box-shadow:0 8px 22px #173f2e45,inset 0 1px 0 #ffffff2b}
 
-.holiday-season .hero .button-primary:hover{background:linear-gradient(135deg,#bb4236 0%,#8e271f 100%)}
+.holiday-season .hero .button-primary:hover{background:linear-gradient(135deg,#2d6b4c 0%,#1d4f39 100%)}
 .holiday-sparkles{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background-image:radial-gradient(circle,#ffe7a8 0 1.3px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 1.6px),radial-gradient(circle,#ffd36e 0 1.6px,transparent 2.4px);background-size:120px 90px,170px 130px,230px 160px;background-position:10px 20px,60px 70px,140px 30px;mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 80%);animation:sparkle-fade 3.6s ease-in-out infinite alternate}
 @keyframes sparkle-fade{0%{opacity:.35}100%{opacity:.95}}
 
@@ -202,31 +202,3 @@ html.holiday-mode .site-header nav a[aria-current=page]:after{background:linear-
 }
 @media(prefers-reduced-motion:reduce){.holiday-bulb,.holiday-bauble,.holiday-snowdrift b,.holiday-badge span,.holiday-sparkles{animation:none}}
 @media(prefers-reduced-motion:reduce){.snow-effect{display:none}}
-
-/* ── New Year buttons on every page ──
-   CSS modules (about, stores, catalog, admin) hardcode their own greens, so the --green override above misses them.
-   Attribute selectors reach those hashed class names; everything is scoped to html.holiday-mode, so normal mode is untouched. */
-html.holiday-mode .button-primary,
-html.holiday-mode [class*="ctaButton"],
-html.holiday-mode [class*="heroButton"],
-html.holiday-mode [class*="actionButton"][class*="primary"],
-html.holiday-mode [class*="contactBtn"]:not([class*="secondary"]),
-html.holiday-mode [class*="_button__"],
-html.holiday-mode [class*="__button"],
-html.holiday-mode [class*="_btn__"]:not([class*="Ghost"]):not([class*="Danger"]):not([class*="Side"]),
-html.holiday-mode [class*="__btn"]:not([class*="Ghost"]):not([class*="Danger"]):not([class*="Side"]),
-html.holiday-mode [class*="activeChip"],
-html.holiday-mode [class*="categoryChips"] button:hover,
-html.holiday-mode [class*="empty"] button{background:linear-gradient(135deg,#b23a30 0%,#83221b 100%)!important;border-color:#83221b;color:#fff;box-shadow:0 8px 22px #a8493650,inset 0 1px 0 #ffffff33}
-html.holiday-mode .button-primary:hover,
-html.holiday-mode [class*="ctaButton"]:hover,
-html.holiday-mode [class*="heroButton"]:hover,
-html.holiday-mode [class*="actionButton"][class*="primary"]:hover,
-html.holiday-mode [class*="contactBtn"]:not([class*="secondary"]):hover,
-html.holiday-mode [class*="_button__"]:hover,
-html.holiday-mode [class*="__button"]:hover,
-html.holiday-mode [class*="_btn__"]:not([class*="Ghost"]):not([class*="Danger"]):not([class*="Side"]):hover,
-html.holiday-mode [class*="__btn"]:not([class*="Ghost"]):not([class*="Danger"]):not([class*="Side"]):hover{background:linear-gradient(135deg,#bb4236 0%,#8e271f 100%)!important}
-html.holiday-mode [class*="actionButton"][class*="secondary"],
-html.holiday-mode [class*="contactBtn"][class*="secondary"]{color:#a3302a;border-color:#e3c9c4;background:#fff8f6}
-html.holiday-mode .button-outline{border-color:#a3302a;color:#a3302a}
